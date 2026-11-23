@@ -21,6 +21,16 @@ function SparkleIcon() {
   );
 }
 
+function MatchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9.3 14.7 7.6 16.4a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0" />
+      <path d="m14.7 9.3 1.7-1.7a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0" />
+      <path d="m8.5 15.5 7-7" />
+    </svg>
+  );
+}
+
 function formatFileSize(bytes: number) {
   if (bytes < 1024 * 1024) {
     return `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -59,11 +69,11 @@ export default function Home() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="#" aria-label="Matchwise home">
+        <a className="brand" href="#" aria-label="ItzAmatch home">
           <span className="brand-mark">
-            <SparkleIcon />
+            <MatchIcon />
           </span>
-          <span>matchwise</span>
+          <span>ItzAmatch</span>
         </a>
         <span className="development-badge">
           <span className="status-dot" />
@@ -184,7 +194,7 @@ export default function Home() {
       </div>
 
       <footer className="footer">
-        <span>matchwise</span>
+        <span>ItzAmatch</span>
         <span>Thoughtful matches. Better next steps.</span>
       </footer>
     </main>

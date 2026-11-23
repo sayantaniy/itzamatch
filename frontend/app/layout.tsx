@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Matchwise — Find work that fits you",
+  title: "ItzAmatch — Find work that fits you",
   description:
     "Discover job recommendations matched to your skills and experience.",
 };

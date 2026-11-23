@@ -2,14 +2,17 @@
 
 :root {
   color-scheme: light;
-  --ink: #17231f;
-  --muted: #74817b;
-  --line: #e5eae6;
-  --green: #23755b;
-  --green-dark: #195a45;
-  --soft-green: #eef6f1;
+  --ink: #243624;
+  --muted: #687866;
+  --line: #e5eadf;
+  --brand: #40a33b;
+  --brand-dark: #28762f;
+  --soft-brand: #edf6e9;
+  --accent-pink: #35061c;
+  --soft-pink: #fff0f6;
+  --sunshine: #f7f45a;
   --paper: #ffffff;
-  --background: #f7f9f7;
+  --background: #f9fbf5;
 }
 
 @theme inline {
@@ -25,7 +28,7 @@
 
 body {
   margin: 0;
-  background: var(--background);
+  background: #eaf4d6 url("/image.svg") center / cover fixed no-repeat;
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -46,7 +49,8 @@ input {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--paper);
+  background: rgb(255 255 255 / 86%);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -65,14 +69,16 @@ input {
 .empty-icon {
   display: grid;
   place-items: center;
-  color: var(--green);
-  background: var(--soft-green);
+  color: var(--brand-dark);
+  background: var(--soft-brand);
   border-radius: 11px;
 }
 
 .brand-mark {
   width: 34px;
   height: 34px;
+  color: var(--accent-pink);
+  background: var(--soft-pink);
 }
 
 .brand-mark svg {
@@ -93,7 +99,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #64736a;
+  color: #657365;
   font-size: 12px;
   font-weight: 600;
 }
@@ -109,7 +115,7 @@ svg {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #d29a42;
+  background: var(--sunshine);
 }
 
 .page-content {
@@ -126,7 +132,7 @@ svg {
 
 .eyebrow {
   margin: 0 0 12px;
-  color: var(--green);
+  color: var(--accent-pink);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.45px;
@@ -150,7 +156,7 @@ h1 {
 }
 
 h1 span {
-  color: var(--green);
+  color: var(--brand-dark);
 }
 
 .intro-copy {
@@ -172,7 +178,8 @@ h1 span {
 .recommendations {
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--paper);
+  background: rgb(255 255 255 / 84%);
+  backdrop-filter: blur(12px);
   box-shadow: 0 5px 22px rgb(23 35 31 / 3%);
 }
 
@@ -217,9 +224,9 @@ h1 span {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px dashed #cbd8cf;
+  border: 1px dashed #c9ddc0;
   border-radius: 10px;
-  background: #fbfdfb;
+  background: #fcfefb;
   cursor: pointer;
   text-align: center;
   transition: border-color 150ms ease, background 150ms ease;
@@ -227,8 +234,8 @@ h1 span {
 
 .upload-area:hover,
 .upload-area:focus-within {
-  border-color: var(--green);
-  background: #f5faf6;
+  border-color: var(--brand);
+  background: #f5faf2;
 }
 
 .upload-area input {
@@ -247,8 +254,8 @@ h1 span {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  color: var(--green);
-  background: var(--soft-green);
+  color: var(--brand-dark);
+  background: var(--soft-brand);
 }
 
 .upload-icon {
@@ -280,7 +287,7 @@ h1 span {
   margin-top: 16px;
   padding: 9px 16px;
   border-radius: 7px;
-  background: var(--green);
+  background: var(--brand-dark);
   color: #fff;
   font-size: 12px;
   font-weight: 650;
@@ -288,7 +295,7 @@ h1 span {
 }
 
 .upload-area:hover .browse-button {
-  background: var(--green-dark);
+  background: #1d5e28;
 }
 
 .privacy-note {
@@ -302,7 +309,7 @@ h1 span {
 .lock-icon {
   width: 14px;
   height: 14px;
-  color: var(--green);
+  color: var(--brand-dark);
   font-size: 15px;
   line-height: 12px;
   text-align: center;
@@ -320,9 +327,9 @@ h1 span {
   display: flex;
   align-items: center;
   gap: 12px;
-  border: 1px solid #dce8df;
+  border: 1px solid #d9e8d2;
   border-radius: 10px;
-  background: #fbfdfb;
+  background: #fcfefb;
 }
 
 .file-icon {
@@ -372,7 +379,7 @@ h1 span {
 }
 
 .process-card {
-  background: #fcfdfc;
+  background: #fcfefb;
 }
 
 .process-list {
@@ -499,13 +506,13 @@ h1 span {
   gap: 16px;
   padding: 18px max(6.5vw, calc((100vw - 1180px) / 2));
   border-top: 1px solid var(--line);
-  color: #89948d;
+  color: #879284;
   background: var(--paper);
   font-size: 10px;
 }
 
 .footer span:first-child {
-  color: #64736a;
+  color: #52664f;
   font-weight: 700;
   letter-spacing: 0.2px;
 }
