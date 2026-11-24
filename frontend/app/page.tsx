@@ -86,8 +86,7 @@ export default function Home() {
           <p className="eyebrow">A better way to find your next role</p>
           <h1>Find work that fits <span>you.</span></h1>
           <p className="intro-copy">
-            Add your resume to get started. Your skills and experience will be matched
-            with relevant opportunities once recommendations are available.
+            Add your resume to get ready for personalized job matches.
           </p>
         </section>
 

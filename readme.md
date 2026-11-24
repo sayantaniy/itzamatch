@@ -1,4 +1,4 @@
-# AI Job Matcher
+# ItzAmatch ~ AI Job Matcher
 
 > An AI-powered job recommendation system that analyzes resumes and recommends relevant
 > job opportunities using LLMs, embeddings, semantic search, and intelligent ranking.

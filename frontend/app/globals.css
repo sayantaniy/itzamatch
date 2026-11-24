@@ -2,11 +2,11 @@
 
 :root {
   color-scheme: light;
-  --ink: #243624;
-  --muted: #687866;
+  --ink: #0f1a0f;
+  --muted: #49603a;
   --line: #e5eadf;
   --brand: #40a33b;
-  --brand-dark: #28762f;
+  --brand-dark: #6b0245;
   --soft-brand: #edf6e9;
   --accent-pink: #35061c;
   --soft-pink: #fff0f6;
@@ -18,8 +18,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--ink);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-instrument-sans);
+  --font-mono: var(--font-space-mono);
 }
 
 * {
@@ -30,7 +30,7 @@ body {
   margin: 0;
   background: #eaf4d6 url("/image.svg") center / cover fixed no-repeat;
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -133,9 +133,10 @@ svg {
 .eyebrow {
   margin: 0 0 12px;
   color: var(--accent-pink);
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 1.45px;
+  letter-spacing: 0.6px;
   line-height: 1.5;
   text-transform: uppercase;
 }
@@ -150,8 +151,9 @@ p {
 h1 {
   margin-bottom: 14px;
   font-size: clamp(36px, 5vw, 52px);
-  font-weight: 600;
-  letter-spacing: -2.6px;
+  font-family: var(--font-instrument-serif);
+  font-weight: 400;
+  letter-spacing: -1px;
   line-height: 1.08;
 }
 
@@ -160,11 +162,15 @@ h1 span {
 }
 
 .intro-copy {
-  max-width: 520px;
+  max-width: 470px;
   margin: 0 auto;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.7;
+  color: #fff;
+  font-size: clamp(7px, 1.4vw, 10px);
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  line-height: 1.55;
+  text-wrap: balance;
+  text-shadow: 0 2px 8px rgb(23 35 31 / 55%);
 }
 
 .workspace {
@@ -183,6 +189,14 @@ h1 span {
   box-shadow: 0 5px 22px rgb(23 35 31 / 3%);
 }
 
+.resume-card {
+  border-color: #e0ead9;
+  background: rgb(255 255 255 / 92%);
+  box-shadow:
+    0 8px 28px rgb(51 112 46 / 6%),
+    0 0 32px rgb(247 244 90 / 10%);
+}
+
 .resume-card,
 .process-card {
   padding: 25px;
@@ -198,6 +212,7 @@ h1 span {
 .step-number {
   padding-top: 2px;
   color: #9aa69f;
+  font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.7px;
@@ -224,18 +239,30 @@ h1 span {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 1px dashed #c9ddc0;
-  border-radius: 10px;
-  background: #fcfefb;
+  border: 1px dashed #bed9b3;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff 5%, #fbfff8 100%);
   cursor: pointer;
   text-align: center;
-  transition: border-color 150ms ease, background 150ms ease;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 90%),
+    0 0 22px rgb(64 163 59 / 7%);
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 
 .upload-area:hover,
 .upload-area:focus-within {
-  border-color: var(--brand);
-  background: #f5faf2;
+  border-color: #79b96e;
+  background: linear-gradient(145deg, #fff 0%, #f5fced 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 95%),
+    0 0 0 3px rgb(64 163 59 / 7%),
+    0 8px 24px rgb(64 163 59 / 13%);
+  transform: translateY(-1px);
 }
 
 .upload-area input {
@@ -263,6 +290,7 @@ h1 span {
   height: 43px;
   margin-bottom: 13px;
   border-radius: 12px;
+  box-shadow: 0 4px 14px rgb(64 163 59 / 12%);
 }
 
 .upload-icon svg,
@@ -422,7 +450,7 @@ h1 span {
 }
 
 .explanation-icon {
-  font-family: Georgia, serif;
+  font-family: var(--font-instrument-serif);
   font-size: 27px;
   line-height: 1;
 }
