@@ -1,0 +1,30 @@
+
+# Backend framework
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+
+# Database
+sqlalchemy
+alembic
+psycopg[binary]
+pgvector
+
+# Resume processing
+pymupdf
+
+# AI / LLM
+google-genai
+
+# Embeddings
+sentence-transformers
+
+# Environment variables
+python-dotenv
+
+# HTTP requests
+httpx
+
+# Testing
+pytest
