@@ -14,3 +14,4 @@ made a virtual env named backend using uv
 added fastapi and uvicorn to run the server
 to run the server simple run ./dev.sh
 added licence and updated gitignore
+db connected
