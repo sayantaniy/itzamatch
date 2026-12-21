@@ -1,1 +1,86 @@
+#Environment variables and secrets
+
 .env
+.env.*
+!.env.example
+
+#Node.js
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+#Next.js
+
+.next/
+out/
+build/
+dist/
+
+#Python
+
+pycache/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+#Virtual environments
+
+.venv/
+venv/
+env/
+
+#Python tooling
+
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+#uv
+
+.python-version.local
+
+#IDEs and editors
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+#Operating system
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+#Logs
+
+*.log
+logs/
+
+#Temporary files
+
+tmp/
+temp/
+.cache/
+
+#Uploaded resume files and local user data
+
+backend/uploads/
+backend/storage/
+backend/data/
+
+#Database files
+
+*.sqlite
+*.sqlite3
+*.db
+
+#Docker local data
+
+docker-data/
