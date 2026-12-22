@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy import text
+from sqlalchemy.orm import DeclarativeBase
 
 load_dotenv()
 
@@ -16,4 +17,7 @@ if __name__ == "__main__":
     with engine.connect() as connection:
         result = connection.execute(text("SELECT 1"))
         print("Database connected!", result.scalar())
+
+class Base(DeclarativeBase):
+    pass
 
