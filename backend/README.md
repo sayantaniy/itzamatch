@@ -10,3 +10,7 @@ uvicorn - web server
 Neon serverless postgres
 
 all code lives inside src/backend
+
+# migrations
+
+uv run alembic init migrations
