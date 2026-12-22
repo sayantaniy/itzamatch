@@ -8,3 +8,5 @@ uvicorn - web server
 # Database
 
 Neon serverless postgres
+
+all code lives inside src/backend
