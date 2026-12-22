@@ -15,3 +15,11 @@ added fastapi and uvicorn to run the server
 to run the server simple run ./dev.sh
 added licence and updated gitignore
 db connected
+
+### [22.12.2026]
+
+Database Tables Created
+created a test_db to add a test user named alex
+initialized alembic
+congigured alembic [changed the env file to get info about the tables defined by sqlalchemy models]
+made sure alembic can find the python package so configured that src path too
