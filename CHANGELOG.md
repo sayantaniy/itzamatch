@@ -23,3 +23,4 @@ created a test_db to add a test user named alex
 initialized alembic
 congigured alembic [changed the env file to get info about the tables defined by sqlalchemy models]
 made sure alembic can find the python package so configured that src path too
+db migrations done

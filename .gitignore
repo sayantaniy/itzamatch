@@ -25,6 +25,7 @@ pycache/
 *$py.class
 *.so
 .Python
+__pycache__/
 
 #Virtual environments
 
