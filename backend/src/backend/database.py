@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy import text
 from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import Session
 
 load_dotenv()
 
@@ -20,4 +21,11 @@ if __name__ == "__main__":
 
 class Base(DeclarativeBase):
     pass
+
+def get_db():
+    db = Session(engine)
+    try:
+        yield db
+    finally:
+        db.close()
 
