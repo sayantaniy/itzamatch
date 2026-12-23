@@ -1,3 +1,6 @@
+NEXT TO DO: password hashing
+
+
 first,
 
 lets configure the authentication part and connecting it to a db and saving the data there.
