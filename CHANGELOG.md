@@ -28,3 +28,5 @@ db migrations done
 ### [23.12.2026]
 
 hashed password
+database session
+set up router
