@@ -33,4 +33,9 @@ set up router
 
 ### [24.12.2026]
 
-auth
+test authentication
+{
+  "name": "Test User",
+  "email": "testuser@example.com",
+  "password": "TestPassword123!"
+}
