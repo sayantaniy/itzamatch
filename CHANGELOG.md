@@ -30,3 +30,7 @@ db migrations done
 hashed password
 database session
 set up router
+
+### [24.12.2026]
+
+auth
