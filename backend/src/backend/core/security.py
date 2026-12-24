@@ -5,6 +5,9 @@ import jwt
 from dotenv import load_dotenv
 from pwdlib import PasswordHash
 
+from google.auth.transport import requests
+from google.oauth2 import id_token
+
 password_hash = PasswordHash.recommended() # prepares the recommended password hashing algorithm for use
 
 load_dotenv()
@@ -12,6 +15,8 @@ load_dotenv()
 JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
+
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
 
 def hash_password(password: str) -> str:
 
@@ -52,4 +57,21 @@ def verify_access_token(token: str) -> dict | None:
         return payload
 
     except jwt.InvalidTokenError:
+        return None
+
+
+def verify_google_token(token: str) -> dict | None:
+    try:
+        idinfo = id_token.verify_oauth2_token(
+            token,
+            requests.Request(),
+            GOOGLE_CLIENT_ID
+        )
+
+        if not idinfo.get("email_verified"):
+            return None
+
+        return idinfo
+
+    except ValueError:
         return None

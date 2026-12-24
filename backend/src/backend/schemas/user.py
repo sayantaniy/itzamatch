@@ -15,3 +15,6 @@ class UserResponse(BaseModel):
     id: int
     name: str
     email: EmailStr
+
+class GoogleLogin(BaseModel):
+    id_token: str

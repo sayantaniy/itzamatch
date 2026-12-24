@@ -1,5 +1,13 @@
 NEXT TO DO: password hashing
 
+SECURITY
+
+1. Refresh tokens — keep users logged in without repeatedly entering passwords.
+2. Token revocation — invalidate sessions when users log out.
+3. CSRF protection — protect cookie-based authentication.
+4. Login validation — password rules and consistent error handling.
+5. CORS configuration — allow your Next.js frontend to communicate securely with FastAPI.
+
 
 first,
 
