@@ -1,6 +1,6 @@
 from pwdlib import PasswordHash
 
-password_hash = PasswordHash().recommended() # prepares the recommended password hashing algorithm for use
+password_hash = PasswordHash.recommended() # prepares the recommended password hashing algorithm for use
 
 def hash_password(password: str) -> str:
 
