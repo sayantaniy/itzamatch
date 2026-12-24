@@ -5,6 +5,10 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: str
 
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str
+
 class UserResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True) #from_attributes=True allows Pydantic to read values directly from our SQLAlchemy User object.
 

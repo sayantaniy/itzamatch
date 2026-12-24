@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 
 router = APIRouter(
     prefix="/auth",
@@ -10,8 +10,9 @@ from sqlalchemy.orm import Session
 
 from backend.database import get_db
 from backend.models.user import User
-from backend.schemas.user import UserCreate, UserResponse
-from backend.core.security import hash_password
+from backend.schemas.user import UserCreate, UserLogin, UserResponse
+from backend.core.security import ACCESS_TOKEN_EXPIRE_MINUTES, hash_password, verify_password, create_access_token
+from backend.core.dependencies import get_current_user
 
 
 @router.post(
@@ -47,3 +48,55 @@ def register_user(user_data: UserCreate, db: Session = Depends(get_db)):
     db.refresh(new_user)
 
     return new_user
+
+@router.post("/login")
+def login_user(
+    user_data: UserLogin,
+    response: Response,
+    db: Session = Depends(get_db)
+):
+    user = db.query(User).filter(
+        User.email == user_data.email
+    ).first()
+
+    if not user or not verify_password(
+        user_data.password,
+        user.password_hash
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid email or password"
+        )
+
+    access_token = create_access_token(
+        {"sub": str(user.id)}
+    )
+
+    response.set_cookie(
+        key="access_token",
+        value=access_token,
+        httponly=True,
+        secure=False,
+        samesite="lax",
+        max_age=ACCESS_TOKEN_EXPIRE_MINUTES * 60
+    )
+
+    return {"message": "Login successful"}
+
+@router.get("/me", response_model=UserResponse)
+def get_my_profile(
+    current_user: User = Depends(get_current_user)
+):
+    return current_user
+
+@router.post("/logout")
+def logout_user(response: Response):
+    response.delete_cookie(
+        key="access_token",
+        httponly=True,
+        secure=False,
+        samesite="lax",
+        path="/"
+    )
+
+    return {"message": "Logged out successfully"}

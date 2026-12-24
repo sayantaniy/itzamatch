@@ -39,3 +39,5 @@ test authentication
   "email": "testuser@example.com",
   "password": "TestPassword123!"
 }
+
+Jwt, cookie, login,logout flow
