@@ -41,3 +41,10 @@ test authentication
 }
 
 Jwt, cookie, login,logout flow
+
+### [25.12.2026]
+
+Google Oauth, CORS backend
+Initial integration of Frontend and backend
+
+
