@@ -6,9 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "tsc -p tsconfig.test.json && node --test .test-dist/tests/auth-service.test.js"
   },
   "dependencies": {
+    "@react-oauth/google": "^0.13.5",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

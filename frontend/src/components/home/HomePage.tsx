@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { ChangeEvent } from "react";
+import { AppLayout } from "@/layouts/AppLayout";
 
 function DocumentIcon() {
   return (
@@ -21,16 +22,6 @@ function SparkleIcon() {
   );
 }
 
-function MatchIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M9.3 14.7 7.6 16.4a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0" />
-      <path d="m14.7 9.3 1.7-1.7a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0" />
-      <path d="m8.5 15.5 7-7" />
-    </svg>
-  );
-}
-
 function formatFileSize(bytes: number) {
   if (bytes < 1024 * 1024) {
     return `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -38,7 +29,7 @@ function formatFileSize(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export default function Home() {
+export default function HomePage() {
   const [resume, setResume] = useState<File | null>(null);
   const [error, setError] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
@@ -67,21 +58,8 @@ export default function Home() {
   }
 
   return (
-    <main className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="#" aria-label="ItzAmatch home">
-          <span className="brand-mark">
-            <MatchIcon />
-          </span>
-          <span>ItzAmatch</span>
-        </a>
-        <span className="development-badge">
-          <span className="status-dot" />
-          In development
-        </span>
-      </header>
-
-      <div className="page-content">
+    <AppLayout>
+      <main className="page-content">
         <section className="intro">
           <p className="eyebrow">A better way to find your next role</p>
           <h1>Find work that fits <span>you.</span></h1>
@@ -190,12 +168,7 @@ export default function Home() {
             </p>
           </div>
         </section>
-      </div>
-
-      <footer className="footer">
-        <span>ItzAmatch</span>
-        <span>Thoughtful matches. Better next steps.</span>
-      </footer>
-    </main>
+      </main>
+    </AppLayout>
   );
 }
