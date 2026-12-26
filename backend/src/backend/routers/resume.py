@@ -11,13 +11,27 @@ router = APIRouter(
     tags=["Resume"]
 )
 
+MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
+
 
 @router.post("/upload")
 async def upload_resume(
     file: UploadFile = File(...),
     current_user: User = Depends(get_current_user)
 ):
+    if file.content_type != "application/pdf":
+        raise HTTPException(
+            status_code=400,
+            detail="Only PDF files are allowed"
+        )
+    
     file_bytes = await file.read()
+
+    if len(file_bytes) > MAX_FILE_SIZE:
+        raise HTTPException(
+            status_code=400,
+            detail="File size exceeds the maximum limit of 5 MB"
+        )
 
     extracted_text = extract_text_from_pdf(file_bytes)
 
