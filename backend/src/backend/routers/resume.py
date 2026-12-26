@@ -33,6 +33,12 @@ async def upload_resume(
             detail="File size exceeds the maximum limit of 5 MB"
         )
 
+    if not file_bytes.startswith(b"%PDF-"):
+        raise HTTPException(
+            status_code=400,
+            detail="Uploaded file is not a valid PDF"
+        )
+
     extracted_text = extract_text_from_pdf(file_bytes)
 
     return {
