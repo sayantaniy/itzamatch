@@ -47,4 +47,9 @@ Jwt, cookie, login,logout flow
 Google Oauth, CORS backend
 Initial integration of Frontend and backend
 
+### [26.12.2026]
+
+Resume parser module made
+accepts resume 
+connected resume routes to main
 

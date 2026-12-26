@@ -1,4 +1,4 @@
-NEXT TO DO: password hashing
+NEXT TO DO: pdf text extraction module
 
 SECURITY
 

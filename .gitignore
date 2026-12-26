@@ -85,3 +85,5 @@ backend/data/
 #Docker local data
 
 docker-data/
+
+sample_resume.pdf
