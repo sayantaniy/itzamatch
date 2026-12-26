@@ -1,3 +1,4 @@
+import pymupdf
 from fastapi import APIRouter, UploadFile, File, Depends, HTTPException
 from sqlalchemy.orm import Session
 
@@ -39,8 +40,20 @@ async def upload_resume(
             detail="Uploaded file is not a valid PDF"
         )
 
-    extracted_text = extract_text_from_pdf(file_bytes)
+    try:
+        extracted_text = extract_text_from_pdf(file_bytes)
+    except pymupdf.PyMuPDFError:
+        raise HTTPException(
+            status_code=400,
+            detail="Error extracting text from PDF. File may be corrupted or not a valid PDF."
+        )
 
+    if not extracted_text.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="No text could be extracted from the PDF. Please ensure the PDF contains selectable text."
+        )
+  
     return {
         "filename": file.filename,
         "extracted_text": extracted_text
