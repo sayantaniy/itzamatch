@@ -52,4 +52,5 @@ Initial integration of Frontend and backend
 Resume parser module made
 accepts resume 
 connected resume routes to main
+handled edge cases exceptions
 

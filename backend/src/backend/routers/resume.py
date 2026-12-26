@@ -13,6 +13,7 @@ router = APIRouter(
 )
 
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
+MAX_TEXT_LENGTH = 100000
 
 
 @router.post("/upload")
@@ -46,6 +47,12 @@ async def upload_resume(
         raise HTTPException(
             status_code=400,
             detail="Error extracting text from PDF. File may be corrupted or not a valid PDF."
+        )
+    
+    if len(extracted_text) > MAX_TEXT_LENGTH:
+        raise HTTPException(
+            status_code=400,
+            detail="Extracted text exceeds the maximum limit of 100,000 characters"
         )
 
     if not extracted_text.strip():
