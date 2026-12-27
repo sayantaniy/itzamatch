@@ -11,3 +11,10 @@
 - **Name:** admin
 - **Email:** admin@gmail.com
 - **Password:** admin123
+
+# JSON
+
+{
+  "email": "admin@gmail.com",
+  "password": "admin123"
+}
