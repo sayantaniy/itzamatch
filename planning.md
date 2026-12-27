@@ -1,4 +1,5 @@
-NEXT TO DO: pdf text extraction module
+NEXT TO DO: storing the extracted resume in neon database
+
 
 SECURITY
 

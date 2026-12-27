@@ -35,3 +35,7 @@ uv run python -m backend.init_db
 And yes, you run this from the outer `backend` project directory.
 
 One important distinction: `init_db.py` is a module inside the backend package, not a separate package itself.
+
+
+one-to-many relationship:
+foreign key
