@@ -54,3 +54,10 @@ accepts resume
 connected resume routes to main
 handled edge cases exceptions
 
+### [27.12.2026]
+
+create a model for storing the extracted resume text in Neon
+imported both user, resume models in env.py so that alemb
+ic knows about it
+performed database migrations
+
