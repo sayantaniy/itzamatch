@@ -77,3 +77,67 @@ async def upload_resume(
     "resume_id": new_resume.id,
     "filename": new_resume.filename
 }
+
+@router.get("/my-resumes")
+def get_my_resumes(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    resumes = db.query(Resume).filter(
+        Resume.user_id == current_user.id
+    ).all()
+
+    result = []
+    for resume in resumes:
+        result.append({
+            "id": resume.id,
+            "filename": resume.filename,
+        })
+
+    return result
+
+    
+@router.get("/{resume_id}")
+def get_resume(
+    resume_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    resume = db.query(Resume).filter(
+        Resume.id == resume_id,
+        Resume.user_id == current_user.id
+    ).first()
+
+    if not resume:
+        raise HTTPException(
+            status_code=404,
+            detail="Resume not found"
+        )
+
+    return {
+        "id": resume.id,
+        "filename": resume.filename,
+        "extracted_text": resume.extracted_text
+    }
+
+@router.delete("/{resume_id}")
+def delete_resume(
+    resume_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    resume = db.query(Resume).filter(
+        Resume.id == resume_id,
+        Resume.user_id == current_user.id
+    ).first()
+
+    if not resume:
+        raise HTTPException(
+            status_code=404,
+            detail="Resume not found"
+        )
+
+    db.delete(resume)
+    db.commit()
+
+    return {"message": "Resume deleted successfully"}
