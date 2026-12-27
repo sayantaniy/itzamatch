@@ -1,8 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { AppLayout } from "@/layouts/AppLayout";
+import { useAuth } from "@/hooks/useAuth";
+import { resumeService } from "@/services/resume-service";
+import type { ResumeDetail, ResumeSummary } from "@/types/resume";
+import { getErrorMessage } from "@/services/api-client";
 
 function DocumentIcon() {
   return (
@@ -31,8 +35,35 @@ function formatFileSize(bytes: number) {
 
 export default function HomePage() {
   const [resume, setResume] = useState<File | null>(null);
+  const [savedResumes, setSavedResumes] = useState<ResumeSummary[]>([]);
+  const [activeResume, setActiveResume] = useState<ResumeDetail | null>(null);
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
+  const replaceInput = useRef<HTMLInputElement>(null);
+  const replaceResumeId = useRef<number | null>(null);
+  const { status } = useAuth();
+
+  useEffect(() => {
+    if (status !== "authenticated") return;
+
+    let active = true;
+    void resumeService.list().then(
+      (resumes) => {
+        if (active) setSavedResumes(resumes);
+      },
+      (loadError) => {
+        if (active) setError(getErrorMessage(loadError));
+      },
+    ).finally(() => {
+      if (active) setIsLoading(false);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [status]);
 
   function chooseResume(file?: File) {
     setError("");
@@ -41,6 +72,11 @@ export default function HomePage() {
     if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
       setResume(null);
       setError("Choose a PDF file to continue.");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setResume(null);
+      setError("The resume exceeds the 5 MB upload limit.");
       return;
     }
 
@@ -55,6 +91,88 @@ export default function HomePage() {
     setResume(null);
     setError("");
     if (fileInput.current) fileInput.current.value = "";
+  }
+
+  async function uploadResume() {
+    if (!resume) return;
+    if (status !== "authenticated") {
+      setError("Sign in before uploading your resume.");
+      return;
+    }
+
+    setIsUploading(true);
+    setError("");
+    try {
+      const result = await resumeService.upload(resume);
+      const resumes = await resumeService.list();
+      setSavedResumes(resumes);
+      setActiveResume(await resumeService.get(result.resume_id));
+      removeResume();
+    } catch (uploadError) {
+      setError(getErrorMessage(uploadError));
+    } finally {
+      setIsUploading(false);
+    }
+  }
+
+  async function viewResume(resumeId: number) {
+    setError("");
+    setIsLoading(true);
+    try {
+      setActiveResume(await resumeService.get(resumeId));
+    } catch (viewError) {
+      setError(getErrorMessage(viewError));
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  function replaceResume(resumeId: number) {
+    replaceResumeId.current = resumeId;
+    replaceInput.current?.click();
+  }
+
+  async function handleReplace(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    const resumeId = replaceResumeId.current;
+    event.target.value = "";
+    replaceResumeId.current = null;
+    if (!file || resumeId === null) return;
+
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      setError("Choose a PDF file to continue.");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError("The resume exceeds the 5 MB upload limit.");
+      return;
+    }
+
+    setIsUploading(true);
+    setError("");
+    try {
+      await resumeService.update(resumeId, file);
+      setSavedResumes(await resumeService.list());
+      setActiveResume(await resumeService.get(resumeId));
+    } catch (updateError) {
+      setError(getErrorMessage(updateError));
+    } finally {
+      setIsUploading(false);
+    }
+  }
+
+  async function deleteResume(resumeId: number) {
+    setError("");
+    setIsLoading(true);
+    try {
+      await resumeService.remove(resumeId);
+      setSavedResumes(await resumeService.list());
+      if (activeResume?.id === resumeId) setActiveResume(null);
+    } catch (deleteError) {
+      setError(getErrorMessage(deleteError));
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -83,7 +201,7 @@ export default function HomePage() {
                 <span className="file-icon"><DocumentIcon /></span>
                 <div className="file-details">
                   <strong title={resume.name}>{resume.name}</strong>
-                  <span>{formatFileSize(resume.size)} · Selected on this device</span>
+                  <span>{formatFileSize(resume.size)} · Ready to upload</span>
                 </div>
                 <button className="remove-button" onClick={removeResume} type="button">
                   Remove
@@ -105,12 +223,79 @@ export default function HomePage() {
               </label>
             )}
 
+            {resume && (
+              <button
+                className="resume-action-button primary"
+                type="button"
+                onClick={uploadResume}
+                disabled={isUploading || status !== "authenticated"}
+              >
+                {isUploading ? "Uploading…" : "Upload resume"}
+              </button>
+            )}
+
             {error && <p className="error-message" role="alert">{error}</p>}
 
             <div className="privacy-note">
               <span className="lock-icon" aria-hidden="true">⌑</span>
-              <p>Your resume stays on this device. Upload and analysis aren’t connected yet.</p>
+              <p>{status === "authenticated"
+                ? "Your resume is stored securely with your account."
+                : "Sign in to upload and manage your resume."}</p>
             </div>
+
+            <input
+              ref={replaceInput}
+              className="replace-file-input"
+              type="file"
+              accept="application/pdf,.pdf"
+              onChange={handleReplace}
+            />
+
+            {status === "authenticated" && (
+              <div className="saved-resumes" aria-live="polite">
+                <div className="saved-resumes-heading">
+                  <h3>Saved resumes</h3>
+                  {isLoading && <span>Loading…</span>}
+                </div>
+                {savedResumes.length === 0 && !isLoading ? (
+                  <p className="saved-resumes-empty">No resumes uploaded yet.</p>
+                ) : (
+                  savedResumes.map((savedResume) => (
+                    <div className="saved-resume" key={savedResume.id}>
+                      <span className="file-icon"><DocumentIcon /></span>
+                      <strong title={savedResume.filename}>{savedResume.filename}</strong>
+                      <div className="saved-resume-actions">
+                        <button type="button" onClick={() => viewResume(savedResume.id)}>
+                          View
+                        </button>
+                        <button type="button" onClick={() => replaceResume(savedResume.id)}>
+                          Replace
+                        </button>
+                        <button
+                          className="delete"
+                          type="button"
+                          onClick={() => deleteResume(savedResume.id)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            )}
+
+            {activeResume && (
+              <div className="resume-preview">
+                <div className="resume-preview-heading">
+                  <strong>{activeResume.filename}</strong>
+                  <button type="button" onClick={() => setActiveResume(null)}>
+                    Close
+                  </button>
+                </div>
+                <p>{activeResume.extracted_text}</p>
+              </div>
+            )}
           </div>
 
           <aside className="process-card" aria-labelledby="process-title">
@@ -146,7 +331,7 @@ export default function HomePage() {
               </li>
             </ol>
             <p className="process-footnote">
-              Resume processing and job matching will be available when the backend is ready.
+              Resume upload and text extraction are available now. Job matching is coming next.
             </p>
           </aside>
         </section>

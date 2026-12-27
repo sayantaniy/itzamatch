@@ -29,15 +29,16 @@ export function getErrorMessage(error: unknown) {
 export async function apiRequest(
   path: string,
   init: RequestInit = {},
+  apiPrefix = "/api/auth",
 ): Promise<unknown> {
   const headers = new Headers(init.headers);
-  if (init.body && !headers.has("Content-Type")) {
+  if (typeof init.body === "string" && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 
   let response: Response;
   try {
-    response = await fetch(`/api/auth${path}`, {
+    response = await fetch(`${apiPrefix}${path}`, {
       ...init,
       headers,
       credentials: "include",

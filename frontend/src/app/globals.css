@@ -843,6 +843,119 @@ h1 span {
   text-decoration: underline;
 }
 
+.resume-action-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--brand-dark);
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.resume-action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.replace-file-input {
+  display: none;
+}
+
+.saved-resumes {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0ed;
+}
+
+.saved-resumes-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.saved-resumes-heading h3 {
+  margin: 0;
+  font-size: 12px;
+}
+
+.saved-resumes-heading span,
+.saved-resumes-empty {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.saved-resume {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 0;
+  border-top: 1px solid #f0f2ef;
+}
+
+.saved-resume .file-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.saved-resume > strong {
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saved-resume-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.saved-resume-actions button,
+.resume-preview-heading button {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand-dark);
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.saved-resume-actions button.delete {
+  color: #9a5149;
+}
+
+.resume-preview {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #dde7d8;
+  border-radius: 9px;
+  background: #fbfdf9;
+}
+
+.resume-preview-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+}
+
+.resume-preview p {
+  max-height: 220px;
+  margin: 10px 0 0;
+  overflow: auto;
+  color: #526057;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
 .error-message {
   margin: 10px 0 0;
   color: #a13e35;
