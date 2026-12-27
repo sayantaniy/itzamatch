@@ -60,4 +60,6 @@ create a model for storing the extracted resume text in Neon
 imported both user, resume models in env.py so that alemb
 ic knows about it
 performed database migrations
+entire resume flow completed in backend
+integrated resume flow in frontend
 
