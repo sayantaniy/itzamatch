@@ -6,6 +6,7 @@ from backend.database import get_db
 from backend.core.dependencies import get_current_user
 from backend.models import User, Resume
 from backend.services.resume_parser import extract_text_from_pdf
+from backend.services.pdf_validator import validate_pdf
 
 router = APIRouter(
     prefix="/resume",
@@ -23,26 +24,10 @@ async def upload_resume(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    if file.content_type != "application/pdf":
-        raise HTTPException(
-            status_code=400,
-            detail="Only PDF files are allowed"
-        )
-    
     file_bytes = await file.read()
 
-    if len(file_bytes) > MAX_FILE_SIZE:
-        raise HTTPException(
-            status_code=400,
-            detail="File size exceeds the maximum limit of 5 MB"
-        )
-
-    if not file_bytes.startswith(b"%PDF-"):
-        raise HTTPException(
-            status_code=400,
-            detail="Uploaded file is not a valid PDF"
-        )
-
+    validate_pdf(file_bytes, file.content_type)
+     
     try:
         extracted_text = extract_text_from_pdf(file_bytes)
     except pymupdf.PyMuPDFError:
@@ -141,3 +126,57 @@ def delete_resume(
     db.commit()
 
     return {"message": "Resume deleted successfully"}
+
+@router.put("/{resume_id}")
+async def update_resume(
+    resume_id: int,
+    file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    resume = db.query(Resume).filter(
+        Resume.id == resume_id,
+        Resume.user_id == current_user.id
+    ).first()
+
+    if not resume:
+        raise HTTPException(
+            status_code=404,
+            detail="Resume not found"
+        )
+
+    file_bytes = await file.read()
+
+    validate_pdf(file_bytes, file.content_type)
+
+    try:
+        extracted_text = extract_text_from_pdf(file_bytes)
+    except pymupdf.PyMuPDFError:
+        raise HTTPException(
+            status_code=400,
+            detail="Error extracting text from PDF. File may be corrupted or not a valid PDF."
+        )
+
+    if len(extracted_text) > MAX_TEXT_LENGTH:
+        raise HTTPException(
+            status_code=400,
+            detail="Extracted text exceeds the maximum limit of 100,000 characters"
+        )
+
+    if not extracted_text.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="No text could be extracted from the PDF. Please ensure the PDF contains selectable text."
+        )
+
+    resume.filename = file.filename
+    resume.extracted_text = extracted_text
+
+    db.commit()
+    db.refresh(resume)
+
+    return {
+        "message": "Resume updated successfully",
+        "resume_id": resume.id,
+        "filename": resume.filename
+    }
