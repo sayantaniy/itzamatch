@@ -4,13 +4,14 @@ from sqlalchemy.orm import Session
 
 from backend.database import get_db
 from backend.core.dependencies import get_current_user
-from backend.models.user import User
+from backend.models import User, Resume
 from backend.services.resume_parser import extract_text_from_pdf
 
 router = APIRouter(
     prefix="/resume",
     tags=["Resume"]
 )
+
 
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
 MAX_TEXT_LENGTH = 100000
@@ -19,7 +20,8 @@ MAX_TEXT_LENGTH = 100000
 @router.post("/upload")
 async def upload_resume(
     file: UploadFile = File(...),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
 ):
     if file.content_type != "application/pdf":
         raise HTTPException(
@@ -60,8 +62,18 @@ async def upload_resume(
             status_code=400,
             detail="No text could be extracted from the PDF. Please ensure the PDF contains selectable text."
         )
-  
+
+    new_resume = Resume(
+    user_id=current_user.id,
+    filename=file.filename,
+    extracted_text=extracted_text
+)
+    db.add(new_resume)
+    db.commit()
+    db.refresh(new_resume)
+
     return {
-        "filename": file.filename,
-        "extracted_text": extracted_text
-    }
+    "message": "Resume uploaded successfully",
+    "resume_id": new_resume.id,
+    "filename": new_resume.filename
+}
