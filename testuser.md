@@ -15,6 +15,11 @@
 # JSON
 
 {
+  "email": "testuser@example.com",
+  "password": "TestPassword123!"
+}
+
+{
   "email": "admin@gmail.com",
   "password": "admin123"
 }

@@ -63,3 +63,10 @@ performed database migrations
 entire resume flow completed in backend
 integrated resume flow in frontend
 
+### [28.12.2026]
+
+update docs
+update on tech stack
+update on planning
+
+

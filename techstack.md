@@ -1,12 +1,18 @@
 # ItzAmatch – Tech Stack
 
-#### Frontend
+## Frontend
 
 - Next.js
+- React
+- React DOM
 - TypeScript
 - Tailwind CSS
+- @tailwindcss/turbopack
+- @react-oauth/google
+- ESLint
+- eslint-config-next
 
-### Backend
+## Backend
 
 - Python
 - FastAPI
@@ -14,33 +20,26 @@
 - Pydantic
 - SQLAlchemy
 - Alembic
+- PyJWT
+- pwdlib with Argon2
+- python-multipart
+- requests
+- google-auth
+- python-dotenv
 
-### Database
+## Database
 
 - PostgreSQL
-- Neon (Cloud Database)
-- pgvector
+- Neon (cloud database)
+- Psycopg with the binary driver
 
-### AI & Machine Learning
-
-- Google Gemini API
-- Sentence Transformers
-- Cosine Similarity
-
-### Resume Processing
+## Resume Processing
 
 - PyMuPDF
 
-### Database Driver
-
-- Psycopg
-
-### Environment & Configuration
+## Environment and Tooling
 
 - uv
-- python-dotenv
-- Python Virtual Environment
-
-### Containerization
-
-- Docker
+- uv_build
+- npm
+- Node.js types

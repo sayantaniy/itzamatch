@@ -1,4 +1,9 @@
-NEXT TO DO: storing the extracted resume in neon database
+NEXT TO DO: AI resume analysis module
+
+crrent state: its just an resume storage application for now
+
+
+resume management module is completed at the basic CRUD level
 
 
 SECURITY
