@@ -69,4 +69,8 @@ update docs
 update on tech stack
 update on planning
 
+### [29.12.2026]
+
+created groq client
+
 
