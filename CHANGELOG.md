@@ -72,5 +72,7 @@ update on planning
 ### [29.12.2026]
 
 created groq client
+ai resume analyzer
+testing done with backend/test_resume_analyzer.py 
 
 
