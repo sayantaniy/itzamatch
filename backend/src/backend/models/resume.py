@@ -1,5 +1,6 @@
 from sqlalchemy import String, ForeignKey, Text
 from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import JSON
 
 from backend.database import Base
 
@@ -23,3 +24,5 @@ class Resume(Base):
         Text,
         nullable=False
     )
+
+    analysis: Mapped[dict | None] = mapped_column(JSON, nullable=True)
