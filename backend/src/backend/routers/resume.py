@@ -7,6 +7,7 @@ from backend.core.dependencies import get_current_user
 from backend.models import User, Resume
 from backend.services.resume_parser import extract_text_from_pdf
 from backend.services.pdf_validator import validate_pdf
+from backend.services.resume_analyzer import analyze_resume
 
 router = APIRouter(
     prefix="/resume",
@@ -30,6 +31,7 @@ async def upload_resume(
      
     try:
         extracted_text = extract_text_from_pdf(file_bytes)
+        analysis = analyze_resume(extracted_text)
     except pymupdf.PyMuPDFError:
         raise HTTPException(
             status_code=400,
