@@ -77,6 +77,8 @@ testing done with backend/test_resume_analyzer.py
 
 ### [30.12.2026]
 
+added resume analysis column [started]
+
 
 
 
