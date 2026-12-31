@@ -78,6 +78,9 @@ testing done with backend/test_resume_analyzer.py
 ### [30.12.2026]
 
 added resume analysis column [started]
+
+### [31.12.2026]
+
 saved the Groq analysis in Neon.
 
 
