@@ -53,7 +53,8 @@ async def upload_resume(
     new_resume = Resume(
     user_id=current_user.id,
     filename=file.filename,
-    extracted_text=extracted_text
+    extracted_text=extracted_text,
+    analysis=analysis
 )
     db.add(new_resume)
     db.commit()
