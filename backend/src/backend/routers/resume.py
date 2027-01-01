@@ -14,10 +14,7 @@ router = APIRouter(
     tags=["Resume"]
 )
 
-
-MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
 MAX_TEXT_LENGTH = 100000
-
 
 @router.post("/upload")
 async def upload_resume(
@@ -31,7 +28,6 @@ async def upload_resume(
      
     try:
         extracted_text = extract_text_from_pdf(file_bytes)
-        analysis = analyze_resume(extracted_text)
     except pymupdf.PyMuPDFError:
         raise HTTPException(
             status_code=400,
@@ -49,22 +45,24 @@ async def upload_resume(
             status_code=400,
             detail="No text could be extracted from the PDF. Please ensure the PDF contains selectable text."
         )
+    analysis = analyze_resume(extracted_text)
 
     new_resume = Resume(
-    user_id=current_user.id,
-    filename=file.filename,
-    extracted_text=extracted_text,
-    analysis=analysis
-)
+        user_id=current_user.id,
+        filename=file.filename,
+        extracted_text=extracted_text,
+        analysis=analysis
+    )
     db.add(new_resume)
     db.commit()
     db.refresh(new_resume)
 
     return {
-    "message": "Resume uploaded successfully",
-    "resume_id": new_resume.id,
-    "filename": new_resume.filename
-}
+        "message": "Resume uploaded successfully",
+        "resume_id": new_resume.id,
+        "filename": new_resume.filename,
+        "analysis": new_resume.analysis
+    }
 
 @router.get("/my-resumes")
 def get_my_resumes(
@@ -80,6 +78,7 @@ def get_my_resumes(
         result.append({
             "id": resume.id,
             "filename": resume.filename,
+            "analysis": resume.analysis
         })
 
     return result
@@ -105,7 +104,8 @@ def get_resume(
     return {
         "id": resume.id,
         "filename": resume.filename,
-        "extracted_text": resume.extracted_text
+        "extracted_text": resume.extracted_text,
+        "analysis": resume.analysis
     }
 
 @router.delete("/{resume_id}")
@@ -154,6 +154,7 @@ async def update_resume(
 
     try:
         extracted_text = extract_text_from_pdf(file_bytes)
+       
     except pymupdf.PyMuPDFError:
         raise HTTPException(
             status_code=400,
@@ -171,15 +172,17 @@ async def update_resume(
             status_code=400,
             detail="No text could be extracted from the PDF. Please ensure the PDF contains selectable text."
         )
+    analysis = analyze_resume(extracted_text)
 
     resume.filename = file.filename
     resume.extracted_text = extracted_text
-
+    resume.analysis = analysis
     db.commit()
     db.refresh(resume)
 
     return {
         "message": "Resume updated successfully",
         "resume_id": resume.id,
-        "filename": resume.filename
+        "filename": resume.filename,
+        "analysis": resume.analysis
     }
